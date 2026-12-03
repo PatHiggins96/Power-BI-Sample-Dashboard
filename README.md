@@ -142,4 +142,4 @@ Power-BI-Sample-Dashboard/
 
 ## Contact
 
-Patrick Higgins | [LinkedIn]([https://www.linkedin.com/in/YOUR-HANDLE](https://www.linkedin.com/in/patrick-higgins1996/) | patrickhiggins1996@gmail.com
+Patrick Higgins | [LinkedIn(https://www.linkedin.com/in/patrick-higgins1996/)] | patrickhiggins1996@gmail.com
