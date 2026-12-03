@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Master Location List","Pay Table 2025 Values","Products","Profit and Loss","Rent","Sales Table Values","Employee Table","Budget 2025","PL_Category","_Measures","MeasureSelector","FilePath"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Calendar
+ref table DateTableTemplate_13eb06b0-ca81-498b-a833-046c0d75057b
+ref table 'Master Location List'
+ref table 'Pay Table 2025 Values'
+ref table LocalDateTable_0f4766f5-c91f-4a60-ac05-93340e7147fd
+ref table Products
+ref table 'Profit and Loss'
+ref table Rent
+ref table 'Sales Table Values'
+ref table 'Employee Table'
+ref table LocalDateTable_b6af21a4-cd80-48e4-9a9a-e045f17261d7
+ref table PL_Category
+ref table LocalDateTable_876b14b8-0d60-41b4-be3c-a66aac6c9ca8
+ref table _Measures
+ref table LocalDateTable_49ca754c-6232-45a8-a54c-db3b1925733f
+ref table MeasureSelector
+
+ref cultureInfo en-US
+

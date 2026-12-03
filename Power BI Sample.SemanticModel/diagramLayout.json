@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 280.95811942808842,
+            "y": 0
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "10b1de00-dc7f-4507-818e-7f78d0f46b98",
+          "size": {
+            "height": 320.68965517241378,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 598.34288170916579,
+            "y": 4.5977011494252871
+          },
+          "nodeIndex": "Employee Table",
+          "nodeLineageTag": "7b420474-0caf-4156-9bd3-b75125a8c018",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Master Location List",
+          "nodeLineageTag": "8015a2c4-6666-4df3-9821-02ff2a91252b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 525.28735632183907
+          },
+          "nodeIndex": "Pay Table 2025 Values",
+          "nodeLineageTag": "bed799cd-bc23-4ad9-b678-63d70ef619cc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 927.8086941407322,
+            "y": 9.1954022988505812
+          },
+          "nodeIndex": "Products",
+          "nodeLineageTag": "4d2f4a54-3c10-454a-ba87-6930a68caac4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 880.29145276142174,
+            "y": 505.16204396453378
+          },
+          "nodeIndex": "Rent",
+          "nodeLineageTag": "694a913d-d12f-488d-af7a-9c3295d7afb3",
+          "size": {
+            "height": 300.87356321839081,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 287.98139321377107,
+            "y": 525.22535099091078
+          },
+          "nodeIndex": "Sales Table Values",
+          "nodeLineageTag": "2e5e8098-7340-45fb-af8b-29a904004baf",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 592.8431768993529,
+            "y": 514.79422787258
+          },
+          "nodeIndex": "Profit and Loss",
+          "nodeLineageTag": "003ec061-ecbd-44c7-8b3c-febdce7eb13d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1111.7451805597407,
+            "y": 343.4712643678161
+          },
+          "nodeIndex": "PL_Category",
+          "nodeLineageTag": "100cf615-d972-4b91-b262-d79fec5fbda8",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1314.682257359123,
+            "y": 12.068965517241381
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "c27f577d-61f0-4d86-99ac-3926d5728566",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2284.4063952901574,
+            "y": 360.64367816091954
+          },
+          "nodeIndex": "MeasureSelector",
+          "nodeLineageTag": "1fe4bbf0-5218-4a5d-afe3-a46b2f6aae6b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 57.999999999999993,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

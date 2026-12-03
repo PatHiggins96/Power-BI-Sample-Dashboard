@@ -1,0 +1,233 @@
+table 'Profit and Loss'
+	lineageTag: 003ec061-ecbd-44c7-8b3c-febdce7eb13d
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: e2961d49-2262-4fe8-857f-55eef83eeaa0
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: 7771df9c-9d70-4a39-a107-aa9ecdea116b
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry Segment'
+		dataType: string
+		lineageTag: b9d560db-1c9f-4969-bc21-b5930b66c05c
+		summarizeBy: none
+		sourceColumn: Industry Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: e63b6f1a-78a7-408c-8fd4-6d2bd9e78d1c
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: c480573a-b530-41c4-91b0-f9635f0b6611
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month - Year'
+		dataType: string
+		lineageTag: dd967534-0564-446a-bd90-7c495134448a
+		summarizeBy: none
+		sourceColumn: Month - Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: cb5d91ee-4dbb-48b4-855a-bde1ff27c1d3
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: bf97130b-bc7c-44cc-9991-12cbafccf39d
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column PL_Category
+		dataType: string
+		lineageTag: e05a86aa-de71-41d6-8b86-e6a8fd826d04
+		summarizeBy: none
+		sourceColumn: PL_Category
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Profit and Loss","TableItemName":"PL_Category (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Value
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 4aed4de3-e21e-42d9-9347-5155f2d4703a
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Category
+		dataType: string
+		lineageTag: 6eb15972-ee0b-409f-90e1-e17432d95992
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = DATE('Profit and Loss'[Year],'Profit and Loss'[Month #],1)
+		formatString: Short Date
+		lineageTag: 87d408e4-51c8-4446-9c8f-b8172322ecb1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month #' = LOOKUPVALUE('Calendar'[Month #],'Calendar'[Month Abbr],'Profit and Loss'[Month])
+		formatString: 0
+		lineageTag: 8668c362-e0c4-4457-85d8-ab476d046328
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parent_PL_Category = ```
+			
+			SWITCH(
+			    TRUE(),
+			    'Profit and Loss'[PL_Category]="Revenue","Revenue",
+			    'Profit and Loss'[PL_Category]="COGS","COGS",
+			    'Profit and Loss'[PL_Category]="Gross Profit","Gross Profit",
+			    'Profit and Loss'[PL_Category]="Marketing","Operating Expense",
+			    'Profit and Loss'[PL_Category]="Rent","Operating Expense",
+			    'Profit and Loss'[PL_Category]="Taxes","Operating Expense",
+			    'Profit and Loss'[PL_Category]="Misc","Operating Expense",
+			    'Profit and Loss'[PL_Category]="Salaries","Operating Expense",
+			    'Profit and Loss'[PL_Category]="Operating Exp","All Operating Expense",
+			    'Profit and Loss'[PL_Category]="Net Profit","Net Profit")
+			    
+			```
+		lineageTag: be0b9eae-415b-412f-b362-6cd38aaf9375
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total $' =
+			
+			SWITCH(
+			    TRUE(),
+			   CONTAINSSTRING( 'Profit and Loss'[Parent_PL_Category],"Revenue"),'Profit and Loss'[Value],
+			   CONTAINSSTRING( 'Profit and Loss'[Parent_PL_Category],"Profit"),'Profit and Loss'[Value],
+			   CONTAINSSTRING( 'Profit and Loss'[Parent_PL_Category],"COGS"),-'Profit and Loss'[Value],
+			   CONTAINSSTRING( 'Profit and Loss'[Parent_PL_Category],"Operating Expense"),-'Profit and Loss'[Value],
+			   CONTAINSSTRING( 'Profit and Loss'[Parent_PL_Category],"All Operating Expense"),-'Profit and Loss'[Value])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 91c17db5-5f24-45b3-b108-4dfcf3a9d1d1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'PL_Category (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Profit and Loss'[PL_Category]),
+				"(Blank)",
+				'Profit and Loss'[PL_Category] IN {"COGS"},
+				"COGS",
+				'Profit and Loss'[PL_Category] IN {"Gross Profit"},
+				"Gross Profit",
+				'Profit and Loss'[PL_Category] IN {"Net Profit"},
+				"Net Profit",
+				'Profit and Loss'[PL_Category] IN {"Operating Exp"},
+				"Operating Exp",
+				'Profit and Loss'[PL_Category] IN {"Marketing",
+					"Misc",
+					"Rent",
+					"Salaries",
+					"Taxes"},
+				"Operating Expenses",
+				'Profit and Loss'[PL_Category] IN {"Revenue"},
+				"Revenue",
+				'Profit and Loss'[PL_Category]
+			)
+		lineageTag: 083a0496-f162-44c3-bce3-bc7b2c7a1bb6
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Profit and Loss"
+				          }
+				        },
+				        "Property": "PL_Category"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"Profit and Loss"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"COGS","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'COGS'"}}]]}}},{"DisplayName":"Gross Profit","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'Gross Profit'"}}]]}}},{"DisplayName":"Net Profit","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'Net Profit'"}}]]}}},{"DisplayName":"Operating Exp","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'Operating Exp'"}}]]}}},{"DisplayName":"Operating Expenses","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'Marketing'"}}],[{"Literal":{"Value":"'Misc'"}}],[{"Literal":{"Value":"'Rent'"}}],[{"Literal":{"Value":"'Salaries'"}}],[{"Literal":{"Value":"'Taxes'"}}]]}}},{"DisplayName":"Revenue","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"PL_Category"}}],"Values":[[{"Literal":{"Value":"'Revenue'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    'Profit and Loss'[Year]="2025","Current Year",
+			    'Profit and Loss'[Year]="2024","Prior Year",
+			    'Profit and Loss'[Year]<>"2024"||"2025",'Profit and Loss'[Year])
+			
+			    
+			    
+			```
+		lineageTag: 8b1e0fc2-61b3-4c71-8b5f-091d2e11a35f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Profit and Loss' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    #"Profit and Loss Values_Sheet" = Source{[Item="Profit and Loss Values",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Profit and Loss Values_Sheet", [PromoteAllScalars=true]),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Promoted Headers", {"Location ID", "Location Name", "Industry Segment", "Business Unit", "Country", "Month - Year", "Month", "Year"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "PL_Category"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Value", Currency.Type}}),
+				    #"Inserted Literal" = Table.AddColumn(#"Changed Type1", "Category", each "Actual", type text),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Inserted Literal",{{"Location ID", type text}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type", #"Budget 2025"}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Appended Query",{{"Value", Currency.Type}}),
+				    #"Divided Column" = Table.TransformColumns(#"Changed Type2", {{"Value", each _ / 1000, Currency.Type}})
+				in
+				    #"Divided Column"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

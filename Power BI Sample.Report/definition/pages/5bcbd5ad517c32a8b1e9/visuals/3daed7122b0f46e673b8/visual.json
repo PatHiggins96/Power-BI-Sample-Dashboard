@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3daed7122b0f46e673b8",
+  "position": {
+    "x": 1035,
+    "y": 190,
+    "z": 16000,
+    "height": 512,
+    "width": 349,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "TopSalesReps",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,158 @@
+table 'Employee Table'
+	lineageTag: 7b420474-0caf-4156-9bd3-b75125a8c018
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: b1c6e0f1-f293-48e6-a127-b4d4442fc42b
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: d679c819-f482-4dae-8e21-e0b7f0ad9393
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 0b6f8c5a-d7f8-41b6-8ef2-dbd3730fbc96
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 939222ff-ab2d-4c98-ba46-02abe5b385c5
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 71c369f6-a9b0-4d82-91a0-074155d19e87
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: f89f7d86-ffbe-40c5-a342-5b171faeebb1
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: e93b075c-2a2b-4b11-9707-8f27a41f0038
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: 21971d10-36fe-43b6-aaa6-3d0cfef59221
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Name'
+		dataType: string
+		lineageTag: 69087e8a-bd6c-4247-a443-b631e2785013
+		summarizeBy: none
+		sourceColumn: Employee Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Role'
+		dataType: string
+		lineageTag: f4a3cb79-e0c5-4bf6-b6f7-3262a4c0f8b5
+		summarizeBy: none
+		sourceColumn: Employee Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Leadership Role'
+		dataType: string
+		lineageTag: 6a745d87-03b4-43ac-bdea-59c3f9fe9b56
+		summarizeBy: none
+		sourceColumn: Leadership Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: badcaae1-ae55-4f63-89b5-f2702da1e7eb
+		summarizeBy: none
+		sourceColumn: Employee Start Date
+
+		variation Variation
+			isDefault
+			relationship: 0210519a-72b7-4858-b824-7bb52647a2d2
+			defaultHierarchy: LocalDateTable_b6af21a4-cd80-48e4-9a9a-e045f17261d7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tenure
+		dataType: double
+		lineageTag: 1c0e27c0-1a62-4412-b98e-406c6fb6dd4a
+		summarizeBy: sum
+		sourceColumn: Tenure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Pay Type'
+		dataType: string
+		lineageTag: 79f82241-5e63-4cf8-8246-5fe1c310dd73
+		summarizeBy: none
+		sourceColumn: Pay Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Management Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 22c82db2-f8c6-4183-88c6-d3764cf713ab
+		summarizeBy: sum
+		sourceColumn: Management Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager
+		dataType: string
+		lineageTag: 607d95b8-4dda-4a2e-aeac-9ac54cad5f39
+		summarizeBy: none
+		sourceColumn: Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Employee Table' = m
+		mode: import
+		source =
+				let
+				   Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    #"Employee Table_Sheet" = Source{[Item="Employee Table",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Employee Table_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Location ID", type text}, {"Location Name", type text}, {"Region", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Business Unit", type text}, {"Employee ID", type text}, {"Employee Name", type text}, {"Employee Role", type text}, {"Leadership Role", type text}, {"Employee Start Date", type date}, {"Tenure", type number}, {"Pay Type", type text}, {"Management Level", Int64.Type}, {"Manager", type text}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Location ID", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

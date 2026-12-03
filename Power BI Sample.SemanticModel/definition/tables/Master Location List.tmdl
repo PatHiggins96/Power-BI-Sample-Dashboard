@@ -1,0 +1,171 @@
+table 'Master Location List'
+	lineageTag: 8015a2c4-6666-4df3-9821-02ff2a91252b
+
+	measure 'Location Selection' = ```
+			
+			DATATABLE("LocationLevel",STRING,
+			{
+			    {"Country"},
+			    {"State"},
+			    {"City"}
+			})
+			
+			
+			```
+		lineageTag: cd28a0d3-f031-4a24-b1b5-ac99f245381e
+
+	measure SelectedLocation =
+			
+			VAR SelectedLevel = SELECTEDVALUE('Location Selection'[LocationLevel])
+			RETURN
+			SWITCH(
+			    SelectedLevel,
+			    "Country", MAX('Master Location List'[Country]),
+			    "State", MAX('Master Location List'[State]),
+			    "City", MAX('Master Location List'[City]),
+			    BLANK()
+			)
+		lineageTag: 7e050305-d010-46bf-bad7-8c9b2bd5b1a7
+
+	measure LocationLabel =
+			
+			VAR City = SELECTEDVALUE('Master Location List'[City])
+			VAR State = SELECTEDVALUE('Master Location List'[State])
+			VAR Country = SELECTEDVALUE('Master Location List'[Country])
+			RETURN
+			    IF(NOT ISBLANK(City), City,
+			        IF(NOT ISBLANK(State), State,
+			            Country
+			        )
+			    )
+		lineageTag: e6e8cc2b-e21c-41b5-8363-008d031066cb
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: cc88be3e-f31b-4691-9782-4c477f77b905
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: 4ec7c1e7-1cf0-4e79-9f55-1aa9fe24c05b
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: b64acad6-4a58-4967-96a4-aac5220aad51
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column TC_Region
+		dataType: string
+		lineageTag: a704fdc8-f679-47f1-bf56-6b388da95925
+		summarizeBy: none
+		sourceColumn: TC_Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d51d1617-105a-4b68-9ecc-396231518178
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e6259638-d8d0-418d-a362-bba8964df572
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 53ba0164-be32-437f-b826-5dfcb041f7ab
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 301b5d9e-cb90-4784-87b9-a131b9f195d7
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 94ad8bd0-2bec-4ced-b0cd-49c9e8a227d5
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contract Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a8ce2a0-b983-42d3-89b8-cf0181bed0dc
+		summarizeBy: none
+		sourceColumn: Contract Start Date
+
+		variation Variation
+			isDefault
+			relationship: 7c59b5e6-e783-4b71-94d8-6902406e60dc
+			defaultHierarchy: LocalDateTable_876b14b8-0d60-41b4-be3c-a66aac6c9ca8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Contract Remaining'
+		dataType: string
+		lineageTag: 2e614a52-c168-4260-981b-d4742833aa2a
+		summarizeBy: none
+		sourceColumn: Contract Remaining
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location ID & Name' = 'Master Location List'[Location ID]&"-"&'Master Location List'[Location Name]
+		lineageTag: 23a06be4-c5db-40a4-8a94-84a5ae9fb973
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Industry Segment' = LOOKUPVALUE('Profit and Loss'[Industry Segment],'Profit and Loss'[Location ID],'Master Location List'[Location ID])
+		lineageTag: bb286120-d6c3-486b-82f9-7c9b017c04a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Master Location List' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    #"Master Location List_Sheet" = Source{[Item="Master Location List",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Master Location List_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Location ID", type text}, {"Cost Center", type text}, {"Location Name", type text}, {"TC_Region", type text}, {"Region", type text}, {"City", type text}, {"State", type text}, {"Country", type text}, {"Business Unit", type text}, {"Contract Start Date", type date}, {"Contract Remaining", type text}, {"Employee ID", type text}, {"Employee Name", type text}, {"Employee Role", type text}, {"Leadership Role", type text}, {"Employee Start Date", type date}, {"Tenure", type number}, {"Pay Type", type text}, {"Management Level", Int64.Type}, {"Manager", type text}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type",{{"Location ID", Order.Ascending}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Sorted Rows",{"Location ID", "Cost Center", "Location Name", "TC_Region", "Region", "City", "State", "Country", "Business Unit", "Contract Start Date", "Contract Remaining"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

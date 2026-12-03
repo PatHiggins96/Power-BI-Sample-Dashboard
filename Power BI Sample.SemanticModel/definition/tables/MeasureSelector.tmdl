@@ -1,0 +1,22 @@
+table MeasureSelector
+	lineageTag: 1fe4bbf0-5218-4a5d-afe3-a46b2f6aae6b
+
+	column Parent_PL_Category
+		dataType: string
+		lineageTag: 3592fa76-a6a4-45a4-a260-f764b4f67aef
+		summarizeBy: none
+		sourceColumn: Parent_PL_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasureSelector = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8kstUQgoyk/LLFGK1YlW8i9ILUosycxLV3CtKEjNK04FiwallqXmlQLZsQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Parent_PL_Category = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Parent_PL_Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

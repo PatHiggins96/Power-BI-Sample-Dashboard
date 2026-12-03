@@ -1,0 +1,25 @@
+expression 'Budget 2025' =
+		let
+		    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+		    #"Budget 2025_Sheet" = Source{[Item="Budget 2025",Kind="Sheet"]}[Data],
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Budget 2025_Sheet", [PromoteAllScalars=true]),
+		    #"Removed Columns" = Table.RemoveColumns(#"Promoted Headers",{"Helper"}),
+		    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Columns", {"Location ID", "Location Name", "Industry Segment", "Business Unit", "Country", "Month - Year", "Month", "Year"}, "Attribute", "Value"),
+		    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Columns",{{"Attribute", "PL_Category"}}),
+		    #"Inserted Literal" = Table.AddColumn(#"Renamed Columns", "Category", each "Budget", type text),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Inserted Literal",{{"Location ID", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: bf28dc4a-ffae-4e8e-8f83-fedcd35b6711
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FilePath = "C:\PowerBI-Sample\PowerBI Sample Data.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 16b84584-3612-4901-9abb-0fbb221bf728
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

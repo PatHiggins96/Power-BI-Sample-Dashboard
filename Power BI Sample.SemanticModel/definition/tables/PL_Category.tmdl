@@ -1,0 +1,75 @@
+table PL_Category
+	lineageTag: 100cf615-d972-4b91-b262-d79fec5fbda8
+
+	column PL_Category
+		dataType: string
+		lineageTag: f1dae467-0466-4cb9-a5ee-224e11b6081d
+		summarizeBy: none
+		sourceColumn: PL_Category
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 482ad3eb-526f-427f-939d-a84bd8cc4e9f
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parent_PL_Category = LOOKUPVALUE('Profit and Loss'[Parent_PL_Category],'Profit and Loss'[PL_Category],PL_Category[PL_Category])
+		lineageTag: 2141abc1-6dfe-4cbf-83eb-540e131a30eb
+		summarizeBy: none
+		sortByColumn: 'Parent Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Order' =
+			
+			SWITCH(
+			    TRUE(),
+			    PL_Category[Order]=1,1,
+			    PL_Category[Order]=2,2,
+			    PL_Category[Order]=3,3,
+			    PL_Category[Order]=4,4,
+			    PL_Category[Order]=5,4,
+			    PL_Category[Order]=6,4,
+			    PL_Category[Order]=7,4,
+			    PL_Category[Order]=8,4,
+			    PL_Category[Order]=9,4,
+			    PL_Category[Order]=10,10)
+		formatString: 0
+		lineageTag: 74763ce2-8d05-4e07-85f0-f30544e6d09e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'PL_Category Hierarchy'
+		lineageTag: acfa5b37-640c-408a-9830-f505352533a1
+
+		level Parent_PL_Category
+			lineageTag: 2841d06b-6e7d-436c-9adb-e5b757e8e155
+			column: Parent_PL_Category
+
+		level PL_Category
+			lineageTag: 3390b3c5-a8e7-4b88-8f10-591253725782
+			column: PL_Category
+
+	partition PL_Category = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("Rc09C4NADIDhvyKZHar90rkUJ2vRbscNQWI5lFNy1+LPb0wHx/cJSYyBlr7kPwQpZGBTA7em6iRyjYrnEJInz4OLgkfFGnmk6Pxb5KTSkt/GZ40OJ2RHQeCi8MJV6/rfdqGXKDSahRi3U8l9XURL1QfF/Wd2AGt/", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [PL_Category = _t, Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"PL_Category", type text}, {"Column1", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Order"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

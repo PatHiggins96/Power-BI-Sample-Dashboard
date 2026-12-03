@@ -1,0 +1,193 @@
+table 'Pay Table 2025 Values'
+	lineageTag: bed799cd-bc23-4ad9-b678-63d70ef619cc
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: f168c918-7603-4ff6-be72-42c424c4bfa4
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: f0b2d812-221a-449b-8ca5-b49ec31ae4b8
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: fc31365d-247f-4eda-a1e6-652a99f03aee
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 02a58d2f-68c6-4519-80f6-cc811b7e1383
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 250c2e8d-75d1-4ded-b058-bbde61e42abe
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: 2042872a-0456-434e-9182-4afe6d71c63a
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Name'
+		dataType: string
+		lineageTag: 75034f96-2b43-4d95-b202-5fc350e522bb
+		summarizeBy: none
+		sourceColumn: Employee Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Role'
+		dataType: string
+		lineageTag: 98496f4b-68af-43ea-a8ef-920d040815f6
+		summarizeBy: none
+		sourceColumn: Employee Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee Start Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a621d4d-3365-4e7a-9734-b528469f53ef
+		summarizeBy: none
+		sourceColumn: Employee Start Date
+
+		variation Variation
+			isDefault
+			relationship: abb39669-b143-4946-9a1a-57ca4e572ebe
+			defaultHierarchy: LocalDateTable_0f4766f5-c91f-4a60-ac05-93340e7147fd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Pay Type'
+		dataType: string
+		lineageTag: dd7afaa2-5b19-4410-8367-62c8fab0038c
+		summarizeBy: none
+		sourceColumn: Pay Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure
+		dataType: double
+		lineageTag: bf0eb45c-2707-4f09-bc84-5639761a2877
+		summarizeBy: sum
+		sourceColumn: Tenure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hourly Pay Rate'
+		dataType: double
+		lineageTag: 354d35d0-2f4e-47b4-860d-4cea2adb7873
+		summarizeBy: sum
+		sourceColumn: Hourly Pay Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Salary
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 885b99f6-52d1-4c22-b2c3-1baf3b03ef4f
+		summarizeBy: sum
+		sourceColumn: Salary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Hourly Wages'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8d894dbd-f269-44ec-b893-40c7a4f3c4f2
+		summarizeBy: sum
+		sourceColumn: Hourly Wages
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Sales Salaries'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 022cd269-7c27-43e4-af4e-2fea3acd26dc
+		summarizeBy: sum
+		sourceColumn: Sales Salaries
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Total Salaries'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8de74e83-cec4-485f-863f-84d1af0dd17e
+		summarizeBy: sum
+		sourceColumn: Total Salaries
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Pay Periods Per Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 004114ec-d5b5-4bbd-be88-80373da7759d
+		summarizeBy: sum
+		sourceColumn: Pay Periods Per Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly Pay '
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2c23600d-2532-44e8-9e52-ea7bb405515d
+		summarizeBy: sum
+		sourceColumn: "Monthly Pay "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition 'Pay Table 2025 Values' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    #"Pay Table 2025_Sheet" = Source{[Item="Pay Table 2025",Kind="Sheet"]}[Data],
+				    #"Promoted Headers1" = Table.PromoteHeaders(#"Pay Table 2025_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Promoted Headers1",{{"Location ID", type text}, {"Cost Center", type text}, {"Location Name", type text}, {"Region", type text}, {"Business Unit", type text}, {"Employee ID", type text}, {"Employee Name", type text}, {"Employee Role", type text}, {"Employee Start Date", type date}, {"Pay Type", type text}, {"Tenure", type number}, {"Hourly Pay Rate", type text}, {"Salary", type number}, {"Hourly Wages", Int64.Type}, {"Sales Salaries", type number}, {"Total Salaries", type number}, {"Pay Periods Per Year", Int64.Type}, {"Monthly Pay ", type number}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type2",{{"Location ID", type text}, {"Cost Center", type text}, {"Location Name", type text}, {"Region", type text}, {"Business Unit", type text}, {"Employee ID", type text}, {"Employee Name", type text}, {"Employee Role", type text}, {"Employee Start Date", type date}, {"Pay Type", type text}, {"Tenure", type number}, {"Hourly Pay Rate", type number}, {"Salary", Currency.Type}, {"Hourly Wages", Currency.Type}, {"Sales Salaries", Currency.Type}, {"Total Salaries", type number}, {"Pay Periods Per Year", Int64.Type}, {"Monthly Pay ", type number}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Total Salaries", Currency.Type}, {"Monthly Pay ", Currency.Type}}),
+				    #"Sorted Rows" = Table.Sort(#"Changed Type1",{{"Location ID", Order.Ascending}})
+				in
+				    #"Sorted Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "358eca6dbe8037db9759",
+  "position": {
+    "x": 220,
+    "y": 30,
+    "z": 3000,
+    "height": 668,
+    "width": 1157,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Profit",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

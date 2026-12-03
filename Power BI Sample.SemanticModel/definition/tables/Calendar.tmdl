@@ -1,0 +1,78 @@
+table Calendar
+	lineageTag: 10b1de00-dc7f-4507-818e-7f78d0f46b98
+
+	column Date
+		formatString: Short Date
+		lineageTag: b993e0c2-113b-422f-a18d-ef7fadefd1ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: cd8fb3f1-e3b8-44ce-be87-4c8c669fc1a1
+			defaultHierarchy: LocalDateTable_49ca754c-6232-45a8-a54c-db3b1925733f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month #' = MONTH([Date])
+		formatString: 0
+		lineageTag: 4069ec9c-8420-43f7-8a0c-a84ed5db2f41
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT([Date],"MMMM")
+		lineageTag: b9860aaf-4092-4798-9d94-33466928f944
+		summarizeBy: none
+		sortByColumn: 'Month #'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Abbr' = FORMAT([Date],"MMM")
+		lineageTag: a8673e28-39b1-4395-a7c0-815bf18009a9
+		summarizeBy: none
+		sortByColumn: 'Month #'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR([Date])
+		formatString: 0
+		lineageTag: 7b0dd307-639d-46b2-9276-046468e3eb50
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number' = WEEKNUM([Date])
+		formatString: 0
+		lineageTag: 12463bff-7117-4b9c-9a6f-226c601c15bc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period = FORMAT([Date],"YYYY"&"-"&"MM")
+		lineageTag: 222d9dac-bc9e-4dda-b6fd-1e4730ffd276
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday = FORMAT([Date],"DDDD")
+		lineageTag: b1ec5abf-3fe9-4632-82bf-38e9ce64b46e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month - Year' = 'Calendar'[Month Abbr]&"-"&'Calendar'[Year]
+		lineageTag: f9ca045d-5d77-48cd-989c-1c47a675f2cf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2018,1,1),DATE(2025,12,31))
+
+	annotation PBI_Id = 27fe9d30fce84adf8e34896b66c81fcd
+

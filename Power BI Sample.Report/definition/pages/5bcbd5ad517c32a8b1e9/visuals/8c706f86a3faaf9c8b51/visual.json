@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8c706f86a3faaf9c8b51",
+  "position": {
+    "x": 221,
+    "y": 92,
+    "z": 11000,
+    "height": 610,
+    "width": 809,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Sales Rep Product Table",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ec9ea3325b756fe86efd",
+  "position": {
+    "x": 223,
+    "y": 186,
+    "z": 5000,
+    "height": 271,
+    "width": 755,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "Bar Chart",
+    "groupMode": "ScaleMode"
+  }
+}

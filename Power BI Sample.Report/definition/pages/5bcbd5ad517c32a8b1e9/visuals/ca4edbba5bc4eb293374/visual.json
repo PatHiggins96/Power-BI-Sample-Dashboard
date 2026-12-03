@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ca4edbba5bc4eb293374",
+  "position": {
+    "x": 221,
+    "y": 74,
+    "z": 17000,
+    "height": 621,
+    "width": 1073,
+    "tabOrder": 18000
+  },
+  "visualGroup": {
+    "displayName": "Expanded Matrix",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

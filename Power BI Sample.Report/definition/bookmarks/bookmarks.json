@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "5277cf2060a5a54dfb8d",
+      "displayName": "Exec Summary",
+      "children": [
+        "40145b54303543a3cd3f",
+        "7c6b2345f321089dc66b",
+        "138eb67a75369e4dcd1f"
+      ]
+    },
+    {
+      "name": "b528e02c6170295f05ff",
+      "displayName": "City/BU",
+      "children": [
+        "dcef1a4b2bc33707b459",
+        "e2c5782c8b2108241371"
+      ]
+    },
+    {
+      "name": "2915ac9b5d4cfe875f91",
+      "displayName": "Map",
+      "children": [
+        "e5ddc7cdd56102a3131d",
+        "aa5e855adeac164946d8",
+        "d6f0165e13525260d7b0"
+      ]
+    },
+    {
+      "name": "7ad51c2405fd6d8a029a",
+      "displayName": "Sales Details Bottom Charts",
+      "children": [
+        "58e620949308bcf5af14",
+        "c1620591b2420c975cf8"
+      ]
+    },
+    {
+      "name": "34e2dc28007543eac60f",
+      "displayName": "Pop Out",
+      "children": [
+        "3428d8612ae5902a72cc",
+        "6dc7f3c485a51fe03c00",
+        "0b27aeed8790b73dac39",
+        "e3be551c10783a77b46d",
+        "48c19396e46ea3d8dc8d"
+      ]
+    },
+    {
+      "name": "a5761dcda6248331090d"
+    },
+    {
+      "name": "773448bac911e0131435"
+    },
+    {
+      "name": "578261f128f87c9720a7",
+      "displayName": "Sales Rep Charts",
+      "children": [
+        "b3a05672a63dcb0f19cb",
+        "437f708e172e841face0"
+      ]
+    },
+    {
+      "name": "68240f975505497a03f3",
+      "displayName": "Decomp Pie",
+      "children": [
+        "d963cbb8d082cbe1a2bb",
+        "0e353a480a932db001e0"
+      ]
+    }
+  ]
+}

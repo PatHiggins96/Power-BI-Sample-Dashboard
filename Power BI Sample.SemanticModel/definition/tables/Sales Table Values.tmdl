@@ -1,0 +1,256 @@
+table 'Sales Table Values'
+	lineageTag: 2e5e8098-7340-45fb-af8b-29a904004baf
+
+	measure 'Total Sales PY' = ```
+			
+			IF(ISBLANK(CALCULATE(
+			    SUM(
+			        'Sales Table Values'[Sales]),
+			        SAMEPERIODLASTYEAR('Calendar'[Date])))&&[Total Sales CY]>0,
+			        0,
+			
+			CALCULATE(
+			    SUM(
+			        'Sales Table Values'[Sales]),
+			        SAMEPERIODLASTYEAR('Calendar'[Date])))
+			
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Sales Measures
+		lineageTag: 1cf5b382-3136-47d9-baa6-b8435dded143
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Quantity Sold PY' =
+			
+			IF(ISBLANK(CALCULATE(
+			    SUM('Sales Table Values'[Quantity Sold]),
+			    SAMEPERIODLASTYEAR('Calendar'[Date])))
+			    &&CALCULATE(SUM('Sales Table Values'[Quantity Sold]))>0,
+			    0,
+			    CALCULATE(
+			    SUM('Sales Table Values'[Quantity Sold]),
+			    SAMEPERIODLASTYEAR('Calendar'[Date])))
+		formatString: #,0
+		displayFolder: Sales Measures
+		lineageTag: 51236504-a38b-4d32-831f-d29dd125898b
+
+	measure 'Quantity Δ vs PY' = [Quantity Sold CY]-[Quantity Sold PY]
+		formatString: #,0
+		displayFolder: Sales Measures
+		lineageTag: 8a4ecb35-edee-49ba-92be-59d0e69c2d46
+
+	measure '% Total Sales' =
+			
+			VAR RepSales = 'Sales Table Values'[Total Sales CY]
+			VAR AllSales = CALCULATE('Sales Table Values'[Total Sales CY],All('Sales Table Values'[Sales Rep]))
+			RETURN
+			DIVIDE(RepSales,AllSales)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Sales Measures
+		lineageTag: 7a2d35d8-bcb2-4901-8f80-d52761691e58
+
+	measure 'Total Items Sold DT' =
+			
+			FORMAT(SUM('Sales Table Values'[Quantity Sold]),"#,###") & " Items Sold"
+		displayFolder: Sales Measures
+		lineageTag: ca344ddd-4562-4517-ad3c-a2f7862bcc72
+
+	measure 'Quantity Sold CY' =
+			
+			VAR ItemsSold=SUM('Sales Table Values'[Quantity Sold])
+			VAR NoSalesCY =ISBLANK(ItemsSold)
+			VAR PY_Sales = IF(CALCULATE(SUM('Sales Table Values'[Quantity Sold]),SAMEPERIODLASTYEAR('Calendar'[Date]))>0,1,0)
+			RETURN
+			IF(NoSalesCY=True&&PY_Sales=1,0,ItemsSold)
+		formatString: #,0
+		displayFolder: Sales Measures
+		lineageTag: 703599fc-9256-4258-9ad7-4a89d8c5d02e
+
+	measure 'Total Sales CY' =
+			
+			VAR ItemsSold=SUM('Sales Table Values'[Sales])
+			VAR NoSalesCY =ISBLANK(ItemsSold)
+			VAR PY_Sales = IF(CALCULATE(SUM('Sales Table Values'[Sales]),SAMEPERIODLASTYEAR('Calendar'[Date]))>0,1,0)
+			RETURN
+			IF(NoSalesCY=True&&PY_Sales=1,0,ItemsSold)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Sales Measures
+		lineageTag: 7dc37320-ea99-415a-aee2-47e915b35a1c
+
+	measure 'Sales vs PY' = [Total Sales CY]-[Total Sales PY]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Sales Measures
+		lineageTag: 059df34d-59c3-4801-816f-dc7f58a2a9b5
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales & Product Title' =
+			
+			"Sales by Rep and Product for "&
+			SELECTEDVALUE('Calendar'[Year])& " vs. "& SELECTEDVALUE('Calendar'[Year])-1
+		displayFolder: Sales Measures
+		lineageTag: a5ebb2a1-3124-4f87-af28-b582f4e5bd41
+
+	measure 'Sales & Product Title by Month' =
+			
+			"Sales by Rep and Product for "&
+			SELECTEDVALUE('Calendar'[Year])& " by Month"
+		displayFolder: Sales Measures
+		lineageTag: ec368fd4-7f92-4b84-8d51-5c49704bf07d
+
+	measure 'Product Title' =
+			
+			"Sales by Product for "&
+			SELECTEDVALUE('Calendar'[Year])& " vs. "& SELECTEDVALUE('Calendar'[Year])-1
+		displayFolder: Sales Measures
+		lineageTag: 8dc11788-8170-4b01-a3bf-d175ed1bfb53
+
+	measure 'Top Rep Quantity' =
+			
+			"Top 10 Sales Reps"&UNICHAR(10)&"by Items Sold"
+		displayFolder: Sales Measures
+		lineageTag: db252e3a-b3e2-4842-a784-5688a0367719
+
+	measure '% Total Items' =
+			
+			VAR RepSales = 'Sales Table Values'[Quantity Sold CY]
+			VAR AllSales = CALCULATE('Sales Table Values'[Quantity Sold CY],All('Sales Table Values'[Sales Rep]))
+			RETURN
+			DIVIDE(RepSales,AllSales)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Sales Measures
+		lineageTag: 6158e52a-9857-4fed-8f5a-dc5e0c4e70a8
+
+	column Month
+		dataType: string
+		lineageTag: 9e915a90-f198-4309-9593-75a9491cb978
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month #'
+		dataType: string
+		lineageTag: ae873286-ca8e-4daa-ba6a-cca314eae109
+		summarizeBy: none
+		sourceColumn: Month #
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		lineageTag: 989d35ea-490c-469a-bd62-4b476a32c338
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date of Sale'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bf7885c0-cd4d-48e4-a7f7-73267d835fd7
+		summarizeBy: none
+		sourceColumn: Date of Sale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: cf9875e6-29e5-45f9-a049-00be44af83cd
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 7ab60eee-2fb3-4d80-a9c3-a82e353294bc
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity Sold'
+		dataType: int64
+		formatString: #,0
+		lineageTag: be95c8ff-d051-4977-94ee-560fa88f3160
+		summarizeBy: sum
+		sourceColumn: Quantity Sold
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retail Price'
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: fde7b8b8-2331-4ab7-9159-d345ee5aa03b
+		summarizeBy: sum
+		sourceColumn: Retail Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Sales
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0da40ade-9023-4ee1-892b-97588026a7ab
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: 70eea310-0b4d-43f1-afe5-fd6015c8ca64
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: 4fc59443-7bb8-4358-b0d5-9a027a9a93af
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: 1132d648-9261-4be4-a9b3-f0188bb8c87b
+		summarizeBy: none
+		sourceColumn: Sales Rep
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: 5dbe1af4-418f-40cf-816e-61a05b718339
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Table Values' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    #"Sales Table Values_Sheet" = Source{[Item="Sales Table Values",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Sales Table Values_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Location ID", type text}, {"Date of Sale", type date}, {"Retail Price", Currency.Type}, {"Revenue", Currency.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Revenue", "Sales"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

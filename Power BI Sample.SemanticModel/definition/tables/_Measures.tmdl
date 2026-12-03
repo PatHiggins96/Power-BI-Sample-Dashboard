@@ -1,0 +1,774 @@
+table _Measures
+	lineageTag: c27f577d-61f0-4d86-99ac-3926d5728566
+
+	measure 'Revenue (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Revenue",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: e6cf8b83-26b0-4814-be1a-d4a979c3a1fe
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue (PY)' =
+			
+			CALCULATE(
+			    [Revenue (A)],
+			SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 64b58301-e39b-4fc7-9320-7879a9ecd17f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue (B)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Revenue",'Profit and Loss'[Category]="Budget")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 159fa1ab-32eb-4ece-bb9b-6b1a3d9a7d73
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '5 Year Avg Revenue' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        DATESINPERIOD('Calendar'[Date],MAX('Calendar'[Date]),-5,YEAR),
+			        [Revenue (A)]
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Revenue
+		lineageTag: c2f1db5d-703d-4fc4-97bd-c1d689065769
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs PY  Old' = [Revenue (A)]-[Revenue (PY)]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Revenue
+		lineageTag: 7ccfe920-cdeb-4e44-a495-60c62b40e66e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rev Color PY' = IF([Revenue (A)]>[Revenue (PY)],"Green","Red")
+		displayFolder: Revenue
+		lineageTag: 5c873b73-118a-431a-bff4-22d00c29238d
+
+	measure A = 0
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Revenue
+		lineageTag: 27d7f2b4-0a11-43aa-be1f-ce21ece46449
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rev Green Max' = IF([Revenue (A)]>[Revenue (PY)],[A])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Revenue
+		lineageTag: 95b4c456-a111-40f6-8a5d-ad116b2e35b6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rev Red Max' = IF([Revenue (A)]<[Revenue (PY)],[A])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Revenue
+		lineageTag: 4c7c6719-1cf5-40ad-a585-3c0f5ee7af74
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs PY % CF' =
+			
+			VAR Percentage = DIVIDE([Actual]-[Actual (PY)],[Actual],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: Dynamic Measures
+		lineageTag: ceddbf9c-ede8-4487-975f-ef4fee61f69d
+
+	measure 'Net Profit (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Net Profit",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Net Profit
+		lineageTag: 1db5e285-2044-4671-a086-ab0aa6b4d593
+
+	measure Title =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Profit:",
+			    "Operating Expense","Expenses:",
+			    "Revenue","Revenue:",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: 441a5f86-214e-44fe-a5ec-47705dc40b6c
+
+	measure Actual =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit",[Net Profit (A)],
+			    "Operating Expense",-[Op Expenses (A)],
+			    "Revenue",[Revenue (A)],
+			    BLANK())
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Dynamic Measures
+		lineageTag: 25e9f85d-a68b-4f1e-b7d5-ebab8062f07d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Op Expenses (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Operating Expense",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Op Expense
+		lineageTag: 67709d60-c917-4713-b7ee-6e6ac70b17bd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs PY' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit",[Net Profit (A)]-[Net Profit (PY)],
+			    "Operating Expense", ABS([Op Expenses (A)])-ABS([Op Expenses (PY)]),
+			    "Revenue",[Revenue (A)]-[Revenue (PY)],
+			    BLANK())
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Dynamic Measures
+		lineageTag: e92290a7-aa60-428a-bdeb-97c6937a909c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Op Expenses (PY)' =
+			
+			CALCULATE(
+			    [Op Expenses (A)],
+			SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Op Expense
+		lineageTag: 745a3666-250a-4d46-8beb-d723931f496c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Profit (PY)' =
+			
+			CALCULATE(
+			    [Net Profit (A)],
+			SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Net Profit
+		lineageTag: 67ab4fe8-505e-45e7-95d0-9832b8c281ae
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual (PY)' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit",[Net Profit (PY)],
+			    "Operating Expense",-[Op Expenses (PY)],
+			    "Revenue",[Revenue (PY)],
+			    BLANK())
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Dynamic Measures
+		lineageTag: 1b6978fd-cee6-4d3f-8580-4a94be76c8ff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual Label' =
+			
+			IF([Actual]>[Actual (PY)],[Actual],[Actual (PY)])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: 346235dd-7b74-4032-9e1f-1a38fc393458
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual Green Max' =
+			
+			IF([Actual]>[Actual (PY)],[Actual Label])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: 43218f62-522c-476f-9b60-275e93b72b2c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual Red Max' = IF([Actual]<[Actual (PY)],[Actual Label])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: 339e7da0-6a9f-4adb-b794-8d45362390c2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Color PY' =
+			
+			IF(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category])<>"Operating Expense",
+			IF([Actual]>[Actual (PY)],"Green","Red"),
+			IF([Actual]>[Actual (PY)],"Red","Green"))
+		displayFolder: Dynamic Measures
+		lineageTag: bb44beb1-a0b6-4f9c-b5fa-c522ad16f33c
+
+	measure 'Gross Profit (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Gross Profit",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 2fa0081e-6791-4fe0-8b5d-0123cf026c79
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit (PY)' =
+			
+			CALCULATE(
+			    [Gross Profit (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: P&L Measures
+		lineageTag: 8e5c28de-ecb9-4750-9556-f8ca0808cdf2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'COGS (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="COGS",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 679fd0a0-cc5e-4617-a579-86b6790b2ec2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'COGS (PY)' =
+			
+			CALCULATE(
+			    [COGS (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 88773237-ce30-4565-9ea7-f395d8cf2955
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Marketing (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[PL_Category]="Marketing",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: ca8f0100-1d35-476f-b744-4c791ca5500e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rent (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[PL_Category]="Rent",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: c491ed2e-e143-4154-bb51-41a239bc8d68
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Salaries (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[PL_Category]="Salaries",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: c7894f1c-dafb-4bc1-9534-d91eeb8fc341
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Taxes (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[PL_Category]="Taxes",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 2575ed54-c34e-41b8-81c8-f9b8608dbe90
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Misc (A)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[PL_Category]="Misc",'Profit and Loss'[Category]="Actual")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 589db477-2863-48ac-869d-c45c2cd5c076
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Marketing (PY)' =
+			
+			CALCULATE(
+			    [Marketing (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 6a402fe2-8e1a-4450-9cc4-55e9236117fa
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Misc (PY)' =
+			
+			CALCULATE(
+			    [Misc (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: beb28263-9279-44ab-ba0f-2d53113d69a7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rent (PY)' =
+			
+			CALCULATE(
+			    [Rent (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: d7c359a8-ffab-47c8-af24-2e8dfeeb7882
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Salaries (PY)' =
+			
+			CALCULATE(
+			    [Salaries (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: bb99f450-5e7d-4e38-b86e-62d0a4097c37
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Taxes (PY)' =
+			
+			CALCULATE(
+			    [Taxes (A)],
+			    SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: P&L Measures
+		lineageTag: 251f6173-8b88-4ace-9dea-684efe271d49
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Rev vs. PY % (CF)' =
+			
+			VAR Percentage = DIVIDE(([Revenue (A)]-[Revenue (PY)]),[Revenue (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: % Variance Measures
+		lineageTag: cb3119aa-6dd2-4264-bcdd-cea9aef80790
+
+	measure 'Rev vs. PY %' =
+			
+			VAR Percentage = DIVIDE(([Revenue (A)]-[Revenue (PY)]),[Revenue (PY)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		displayFolder: % Variance Measures
+		lineageTag: 124e830c-8ceb-4f3e-969f-03ef74bff6bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'COGS vs. PY %' =
+			
+			VAR Percentage = DIVIDE(([COGS (A)]-[COGS (PY)]),[COGS (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: % Variance Measures
+		lineageTag: 152b9644-51bf-4c33-8150-7273a962b04c
+
+	measure 'COGS vs. PY % (CF)' =
+			
+			VAR Percentage = DIVIDE(([COGS (A)]-[COGS (PY)]),[COGS (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: % Variance Measures
+		lineageTag: d1fd30f2-4e65-4250-9ba9-9810a8bb4d96
+
+	measure 'SGA vs. PY % (CF)' =
+			
+			VAR Percentage = DIVIDE(([Salaries (A)]-[Salaries (PY)]),[Salaries (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: % Variance Measures
+		lineageTag: bf61da74-f2bb-4047-ba78-5198d090ca10
+
+	measure 'SGA vs. PY %' =
+			
+			VAR Percentage = DIVIDE(([Salaries (A)]-[Salaries (PY)]),[Salaries (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: % Variance Measures
+		lineageTag: f4aab47f-fb92-46f7-a7f9-30c07f66901e
+
+	measure 'Exps vs. PY % (CF)' =
+			
+			VAR Percentage = DIVIDE(([Op Expenses (A)]-[Op Expenses (PY)]),[Op Expenses (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: % Variance Measures
+		lineageTag: 98b9f391-ef6d-45ef-8d14-de7ce9bd911a
+
+	measure 'Exps vs. PY %' =
+			
+			VAR Percentage = DIVIDE(([Op Expenses (A)]-[Op Expenses (PY)]),[Op Expenses (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		displayFolder: % Variance Measures
+		lineageTag: b8550db3-5ea2-4bbd-8e05-1ad1313d046a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Profit vs. PY % (CF)' =
+			
+			VAR Percentage = DIVIDE(([Net Profit (A)]-[Net Profit (PY)]),[Net Profit (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: % Variance Measures
+		lineageTag: b398f350-cef1-45a2-901d-14393d479be9
+
+	measure 'Profit vs. PY %' =
+			
+			VAR Percentage = DIVIDE(([Net Profit (A)]-[Net Profit (PY)]),[Net Profit (A)],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		displayFolder: % Variance Measures
+		lineageTag: 1b16dcdd-ecea-455e-a63f-48085fe65fe3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Label CF' =
+			
+			Var CondFormat=
+			IF([Actual]>[Actual (PY)],UNICHAR(129137),UNICHAR(129139))
+			RETURN
+			[Actual Label]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: df62ace8-d6e4-4872-a377-af719bacddaa
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs PY %' =
+			
+			VAR Percentage = DIVIDE([Actual]-[Actual (PY)],[Actual],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Dynamic Measures
+		lineageTag: cdd3052b-2d41-43d8-a2a6-50b78bb21961
+
+	measure 'Y Axis' = 0
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: 0ec412d4-501f-46d1-92d3-e33ecbc2b448
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Profit (B)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Net Profit",'Profit and Loss'[Category]="Budget")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Net Profit
+		lineageTag: e0b420f2-3660-405b-afa0-4494ae56d91d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Op Expenses (B)' =
+			
+			CALCULATE(
+			    SUM('Profit and Loss'[Total $]),
+			    'Profit and Loss'[Parent_PL_Category]="Operating Expense",'Profit and Loss'[Category]="Budget")
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: Op Expense
+		lineageTag: 70300192-cf8a-4ec1-a3de-5c4bdfe11ba3
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Actual (B)' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit",[Net Profit (B)],
+			    "Operating Expense",-[Op Expenses (B)],
+			    "Revenue",[Revenue (B)],
+			    BLANK())
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Dynamic Measures
+		lineageTag: 22285003-8b50-4d27-9f94-4c90bcfe4d40
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs BUD' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit",[Net Profit (A)]-[Net Profit (B)],
+			    "Operating Expense", ABS([Op Expenses (A)])-ABS([Op Expenses (B)]),
+			    "Revenue",[Revenue (A)]-[Revenue (B)],
+			    BLANK())
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		displayFolder: Dynamic Measures
+		lineageTag: 8fd97afb-f685-4c13-8071-a78441c64f4d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Δ vs BUD %' =
+			
+			VAR Percentage = DIVIDE([Actual]-[Actual (B)],[Actual],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			Percentage
+		displayFolder: Dynamic Measures
+		lineageTag: 408ee880-d2c1-46df-a977-dc79d7ffbd97
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Δ vs BUD % CF' =
+			
+			VAR Percentage = DIVIDE([Actual]-[Actual (B)],[Actual],0)
+			VAR CondFormt= IF(Percentage>0,UNICHAR(129137),UNICHAR(129139))
+			Return
+			FORMAT(Percentage,"0.00%")&CondFormt
+		displayFolder: Dynamic Measures
+		lineageTag: bfc28058-d2f6-43c4-b00f-2863024a449e
+
+	measure 'Color BUD' =
+			
+			IF(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category])<>"Operating Expense",
+			IF([Actual]>[Actual (B)],"Green","Red"),
+			IF([Actual]>[Actual (B)],"Red","Green"))
+		displayFolder: Dynamic Measures
+		lineageTag: 8731a589-1202-4d4b-a7e7-908bd2e4bee3
+
+	measure 'Rev vs PY' =
+			
+			[Revenue (A)]-[Revenue (PY)]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: vs. PY
+		lineageTag: 56b3b163-84a2-4822-98e8-2677fd04ba17
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Cogs vs PY' =
+			
+			-[COGS (A)]-(-[COGS (PY)])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: vs. PY
+		lineageTag: 7b09d038-73dd-4be1-bd30-103266f9ac2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Exp vs PY' =
+			
+			ABS([Op Expenses (A)]-[Op Expenses (PY)])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: vs. PY
+		lineageTag: 26e58a02-628f-4030-9f20-0cf82ba476a6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Profit vs PY' =
+			
+			[Net Profit (A)]-[Net Profit (PY)]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: vs. PY
+		lineageTag: cb150127-f5c0-48ee-abf5-33d977738675
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Active Filters' = ```
+			
+			VAR _Year= "𝗬𝗲𝗮𝗿: ("&CONCATENATEX(VALUES('Calendar'[Year]),'Calendar'[Year],",")&")"
+			VAR _Month= "𝗠𝗼𝗻𝘁𝗵(𝘀): ("&CONCATENATEX(VALUES('Calendar'[Month Abbr]),'Calendar'[Month Abbr],", ")&")"
+			VAR _Region= "𝗥𝗲𝗴𝗶𝗼𝗻(𝘀): ("&CONCATENATEX(VALUES('Master Location List'[TC_Region]),'Master Location List'[TC_Region],", ")&")"
+			VAR _Location= "𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻(𝘀): ("&CONCATENATEX(VALUES('Master Location List'[Location ID & Name]),'Master Location List'[Location ID & Name],", ")&")"
+			VAR _BusinessUnit= "𝗕𝘂𝘀𝗶𝗻𝗲𝘀𝘀 𝗨𝗻𝗶𝘁(𝘀): ("&CONCATENATEX(VALUES('Master Location List'[Business Unit]),'Master Location List'[Business Unit],", ")&")"
+			VAR _Segment= "𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆 𝗦𝗲𝗴𝗺𝗲𝗻𝘁(𝘀): ("&CONCATENATEX(VALUES('Master Location List'[Industry Segment]),'Master Location List'[Industry Segment],", ")&")"
+			
+			VAR _yearFiltered = ISFILTERED('Calendar'[Year])
+			VAR _MonthFiltered = ISFILTERED('Calendar'[Month Abbr])
+			VAR _RegionFiltered = ISFILTERED('Master Location List'[TC_Region])
+			VAR _LocationFiltered = ISFILTERED('Master Location List'[Location ID & Name])
+			VAR _BusinessUnitFiltered = ISFILTERED('Master Location List'[Business Unit])
+			VAR _SegmentFiltered = ISFILTERED('Master Location List'[Industry Segment])
+			
+			VAR _maxFilterDisplay = 10
+			VAR _totalFiltersSelected = 
+			IF(_yearFiltered,COUNTROWS(VALUES('Calendar'[Year])))+
+			IF(_MonthFiltered,COUNTROWS(VALUES('Calendar'[Month Abbr])))+
+			IF(_RegionFiltered,COUNTROWS(VALUES('Master Location List'[TC_Region])))+
+			IF(_LocationFiltered,COUNTROWS(VALUES('Master Location List'[Location ID & Name])))+
+			IF(_BusinessUnitFiltered,COUNTROWS(VALUES('Master Location List'[Business Unit])))+
+			IF(_SegmentFiltered,COUNTROWS(VALUES('Master Location List'[Industry Segment])))
+			
+			VAR _filters = If(_yearFiltered || _MonthFiltered || _RegionFiltered||_LocationFiltered ||_BusinessUnitFiltered||-_SegmentFiltered
+			,IF(_yearFiltered,_Year) & IF(_MonthFiltered," | "&_Month)& IF(_RegionFiltered," | "&_Region)& IF(_LocationFiltered," | "&_Location)& IF(_BusinessUnitFiltered," | "&_BusinessUnit)& IF(_SegmentFiltered," | "&_Segment)
+			,"No Selections")
+			
+			VAR _filtersMaxDisplay= IF(_totalFiltersSelected<=_maxFilterDisplay,_filters,"𝗠𝘂𝗹𝘁𝗶𝗽𝗹𝗲 𝘀𝗲𝗹𝗲𝗰𝘁𝗶𝗼𝗻𝘀: (" &_totalFiltersSelected&" active filters)")
+			
+			RETURN
+			"𝗔𝗰𝘁𝗶𝘃𝗲 𝗙𝗶𝗹𝘁𝗲𝗿𝘀: "& _filtersMaxDisplay
+			```
+		displayFolder: Dynamic Measures
+		lineageTag: 0d14108b-7823-476b-a6eb-9de59723366b
+
+	measure 'By Country Title' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Profit by Country:",
+			    "Operating Expense","Expenses by Country:",
+			    "Revenue","Revenue by Country:",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: 076f73ff-0c1c-47bf-8c46-68d82cef570a
+
+	measure 'By Cities Title' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Profit by Cities:",
+			    "Operating Expense","Expenses by Cities:",
+			    "Revenue","Revenue by Cities:",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: 05e907ad-7462-4219-be0c-b3cf2fc287ac
+
+	measure 'Month Year TT Filters' =
+			
+			VAR _Year= SELECTEDVALUE('Calendar'[Year])
+			VAR _Month= SELECTEDVALUE('Calendar'[Month Abbr])
+			
+			VAR _filters = _Month &" | "&_Year
+			
+			
+			RETURN
+			_filters
+		displayFolder: Dynamic Measures
+		lineageTag: aa3924c5-d31e-4594-9ec8-e7f4381b0bba
+
+	measure 'Top Location' = "Top Location:"
+		displayFolder: Dynamic Measures
+		lineageTag: 59a7c11d-4a36-4bb4-ad3e-2b5db7c136a6
+
+	measure 'By Location Title' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Profit by Location:",
+			    "Operating Expense","Expenses by Location:",
+			    "Revenue","Revenue by Location:",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: d4faaaa4-5c54-4340-b1fb-05cb4f51e3ef
+
+	measure 'Count of Locations' =
+			
+			Var _Count = COUNT('Master Location List'[Location ID])
+			
+			RETURN
+			"Showing " &_Count & " Location(s)"
+		displayFolder: Dynamic Measures
+		lineageTag: 079b3362-850c-478d-a6e3-79eb822e6411
+
+	measure 'SVG Measure' = ```
+			
+			VAR vsPY= [Δ vs PY %]
+			VAR rect_width = 300*vsPY
+			VAR att_pct_disp = FORMAT(vsPY,"0%")
+			RETURN
+			"data:image/svg+xml;utf8, 
+			<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60'>
+			  <rect x='5.522' y='4.682' width='"&rect_width &"' height='50' style='fill:#DE913A; stroke: rgb(0, 0, 0);' rx='5.277' ry='5.277'/>
+			  <text style='fill: #111111; font-family: &qout;Arial&qout;, sans-serif; font-size: 28px; font-weight: 700; white-space: pre;' x='14.165' y='40.696'>"&att_pct_disp&"</text>
+			  </svg>" 
+			```
+		displayFolder: Dynamic Measures
+		lineageTag: 30ebdc27-0e7d-4748-b093-8aa1a9236af5
+		dataCategory: ImageUrl
+
+	measure 'Svg Test' = ```
+			
+			<svg xmlns='http://www.w3.org/2000/svg' 
+			   viewBox='0 0 100 100'>
+			       <circle cx='50' cy='50' r='40' fill='red' />
+			</svg>
+			```
+		displayFolder: Dynamic Measures
+		lineageTag: 91c4cfc7-9261-42d9-93b2-7dfdaa0fa443
+
+	measure 'By State Title' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Profit by State:",
+			    "Operating Expense","Expenses by State:",
+			    "Revenue","Revenue by State:",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: d273309d-738e-47e0-982a-da25da090c47
+
+	measure 'Tool Tip Title' =
+			
+			SWITCH(
+			    SELECTEDVALUE(MeasureSelector[Parent_PL_Category]),
+			    "Net Profit","Top Location",
+			    "Operating Expense","Worst Location:",
+			    "Revenue","Top Location",
+			    BLANK())
+		displayFolder: Dynamic Measures
+		lineageTag: b7078873-551c-43ef-a064-5ce3d833f737
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

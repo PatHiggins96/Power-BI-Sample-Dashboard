@@ -1,0 +1,62 @@
+relationship abb39669-b143-4946-9a1a-57ca4e572ebe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pay Table 2025 Values'.'Employee Start Date'
+	toColumn: LocalDateTable_0f4766f5-c91f-4a60-ac05-93340e7147fd.Date
+
+relationship 0210519a-72b7-4858-b824-7bb52647a2d2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Employee Table'.'Employee Start Date'
+	toColumn: LocalDateTable_b6af21a4-cd80-48e4-9a9a-e045f17261d7.Date
+
+relationship AutoDetected_1a35b58d-87ac-46b7-a78f-cfa27f2e4e1a
+	fromColumn: 'Sales Table Values'.Product
+	toColumn: Products.Product
+
+relationship aa2febe1-bc8c-b707-d887-faf1690da505
+	fromColumn: 'Sales Table Values'.'Date of Sale'
+	toColumn: Calendar.Date
+
+relationship 87c5c743-6ea0-1f77-0f41-ef0dcd9b4d6f
+	fromColumn: 'Sales Table Values'.'Employee ID'
+	toColumn: 'Employee Table'.'Employee ID'
+
+relationship AutoDetected_fbcee1f4-b024-49f8-892e-61a161161b2a
+	fromColumn: 'Profit and Loss'.PL_Category
+	toColumn: PL_Category.PL_Category
+
+relationship 7c59b5e6-e783-4b71-94d8-6902406e60dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Master Location List'.'Contract Start Date'
+	toColumn: LocalDateTable_876b14b8-0d60-41b4-be3c-a66aac6c9ca8.Date
+
+relationship 0473e32f-f6ba-2fb5-313d-79a884dbf50e
+	fromColumn: 'Pay Table 2025 Values'.'Location ID'
+	toColumn: 'Master Location List'.'Location ID'
+
+relationship 83cf5319-68a6-c28d-7ce9-4b6b22fd4fde
+	fromColumn: 'Profit and Loss'.Date
+	toColumn: Calendar.Date
+
+relationship 0b75bb05-b056-9b0e-d2e5-8ea0f1e5b04a
+	fromColumn: Rent.'Location ID'
+	toColumn: 'Master Location List'.'Location ID'
+
+relationship b3433c35-b28c-0eb9-292b-303a550a2bf1
+	fromColumn: 'Profit and Loss'.'Location ID'
+	toColumn: 'Master Location List'.'Location ID'
+
+relationship 55274a85-dc53-c5e5-d730-ac7fc780b9e5
+	fromColumn: 'Sales Table Values'.'Location ID'
+	toColumn: 'Master Location List'.'Location ID'
+
+relationship cd8fb3f1-e3b8-44ce-be87-4c8c669fc1a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_49ca754c-6232-45a8-a54c-db3b1925733f.Date
+
+relationship 1e7bb4cc-b0d6-97b1-153a-f7d58c576c8f
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Profit and Loss'.'Location ID'
+	toColumn: 'Employee Table'.'Location ID'
+

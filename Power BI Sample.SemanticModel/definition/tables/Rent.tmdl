@@ -1,0 +1,74 @@
+table Rent
+	lineageTag: 694a913d-d12f-488d-af7a-9c3295d7afb3
+
+	column 'Location ID'
+		dataType: string
+		lineageTag: dcae47a9-3e62-4a29-9424-bb02b73bcec1
+		summarizeBy: none
+		sourceColumn: Location ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		lineageTag: aa3181bb-db70-46d8-8b07-7707de2a050f
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 528c4df7-397e-48b7-831b-049b9a294bbf
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State/Province
+		dataType: string
+		lineageTag: 602c2503-2683-4f33-a741-82bfc4a958ca
+		summarizeBy: none
+		sourceColumn: State/Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 111d8825-285d-4d4c-9318-41bedee10ab5
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: 99269d26-7efb-4b36-9908-db573b4747ce
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: string
+		lineageTag: 295e8706-9726-4171-830c-8abb41c544ec
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rent = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(FilePath), null, true),
+				    Rent_Sheet = Source{[Item="Rent",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Rent_Sheet, [PromoteAllScalars=true]),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Promoted Headers", {"Location ID", "Location Name", "City", "State/Province", "Business Unit"}, "Attribute", "Value")
+				in
+				    #"Unpivoted Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
