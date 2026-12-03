@@ -1,17 +1,20 @@
 # Multi-Location P&L, Sales & Payroll Dashboard (Power BI)
 
-An interactive Power BI report for a multi-location business, covering profit & loss vs. prior year and budget, sales performance by rep and product, payroll, and a geographic view. Built to showcase data modeling, Power Query, DAX, and report design.
+An interactive Power BI report for a multi-location medical device company, covering profit & loss vs. prior year and budget across business units (Manufacturing, Robotics, Engineering, Product Development, Quality Control, Distribution), sales performance by rep and product, payroll, and a geographic view. Built to showcase data modeling, Power Query, DAX, and report design.
+
+![Dashboard demo](images/demo.gif)
 
 > **Tools:** Power BI (PBIP / TMDL format), DAX, Power Query (M), Azure Maps, Excel source data
-> **Data:** Sample data only. See [`/data`](./data).
+> **Data:** Fictional company and synthetic data only. See [`/data`](./data).
+> Northbeat Medical Group
+
+*Dashboard values are shown in thousands.*
 
 ## Business problem
 
-Leadership of Vantora Health Systems needs one place to see how each location, business unit, and region is performing against last year and budget, and to drill from a P&L headline into the sales reps, products, and cities driving the change. -->
+Leadership of Northbeat Medical Group needs one place to see how each location, business unit, and region is performing against last year and budget, and to drill from a P&L headline into the sales reps, products, and cities driving the change. -->
 
 ## Screenshots
-
-<!-- Add exported report pages to /images and update the paths below. A short GIF of the metric toggle + bookmarks is worth adding. -->
 
 | Executive Summary | Sales Details |
 |---|---|
@@ -104,18 +107,16 @@ SWITCH (
 
 ## Design decisions
 
-<!-- EDIT: add 3-5 bullets in your own words. Ideas grounded in this model:
-- Why a single _Measures table with display folders
-- Why Actual and Budget share one fact table (Category column) instead of two
-- Why a disconnected selector table for the metric toggle
-- Why tooltip pages instead of crowding the main canvas -->
+- Clean Measure organization makes it easy for stakeholders who want to adjust a built model to find measures they need. 
+- This file builds off an Excel Dataset that was built to mimic real life FP&A Legacy reporting
+- Selector Table allows dynamic measures to retain visual filtering across multiple visuals (see GIF above)
+- Tooltips allow an extra level of detail without overwhelming a page with visuals. 
 
 ## How I used AI in this project
 
-<!-- EDIT: the job posting emphasizes this, so be specific and honest. Suggested structure:
-- What you used it for (e.g., drafting a DAX pattern, debugging a measure, generating sample data)
-- One concrete example of an AI suggestion you rejected or corrected, and why
-- How you validated results (reconciled totals to source, tested edge cases, checked filter context, reviewed performance in DAX Studio / Performance Analyzer) -->
+- AI Assisted in building the sample dataset, but an entire fictional company was built from scratch by mostly my own Excel expertise
+- AI Suggested to create visuals that would've overcrowded pages and made the report overly complex, this negates the power of simplicity. 
+- AI didn't build measures or PowerQuery so validation of AI info came from the source material in how the sample dataset operates vs real world scenarios. 
 
 ## Run it locally
 
@@ -127,11 +128,12 @@ SWITCH (
 ## Repository structure
 
 ```
-/
+Power-BI-Sample-Dashboard/
 ├── README.md
 ├── data/
 │   └── PowerBI Sample Data.xlsx
 ├── images/
+│   ├── demo.gif
 │   └── (report screenshots)
 ├── Power BI Sample.pbip
 ├── Power BI Sample.Report/
@@ -140,4 +142,4 @@ SWITCH (
 
 ## Contact
 
-Patrick Higgins | [LinkedIn](https://www.linkedin.com/in/YOUR-HANDLE) | patrickhiggins1996@gmail.com
+Patrick Higgins | [LinkedIn]([https://www.linkedin.com/in/YOUR-HANDLE](https://www.linkedin.com/in/patrick-higgins1996/) | patrickhiggins1996@gmail.com
