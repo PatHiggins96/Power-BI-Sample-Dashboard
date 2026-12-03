@@ -1,4 +1,4 @@
-# Multi-Location P&L, Sales & Payroll Dashboard (Power BI)
+# Multi-Location P&L & Sales Dashboard (Power BI)
 
 An interactive Power BI report for a multi-location medical device company, covering profit & loss vs. prior year and budget across business units (Manufacturing, Robotics, Engineering, Product Development, Quality Control, Distribution), sales performance by rep and product, payroll, and a geographic view. Built to showcase data modeling, Power Query, DAX, and report design.
 
